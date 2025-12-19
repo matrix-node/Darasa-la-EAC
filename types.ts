@@ -25,3 +25,10 @@ export interface Certificate {
   title: string;
   date: string;
 }
+
+export interface User {
+  id: number;
+  name: string;
+  email: string;
+  created_at?: string;
+}

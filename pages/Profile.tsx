@@ -1,25 +1,41 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppContext } from '../contexts/AppContext';
+import { useAuth } from '../contexts/AuthContext';
 
 const Profile: React.FC = () => {
   const { t } = useAppContext();
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
 
   const handleLogout = () => {
-    localStorage.removeItem('isLoggedIn');
+    logout();
     navigate('/login');
   };
+
+  // Get user initials for avatar
+  const getInitials = (name: string) => {
+    return name
+      .split(' ')
+      .map(n => n[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2);
+  };
+
+  const userName = user?.name || 'Guest User';
+  const userEmail = user?.email || '';
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
       <div className="lg:col-span-4 xl:col-span-3 flex flex-col gap-8">
         <div className="bg-white dark:bg-surface-dark rounded-[2.5rem] p-8 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col items-center text-center">
-          <div className="size-28 rounded-[2rem] bg-gray-100 dark:bg-gray-800 overflow-hidden border-4 border-white dark:border-gray-800 shadow-xl mb-6">
-            <div className="w-full h-full bg-center bg-cover" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=735&q=80')" }}></div>
+          <div className="size-28 rounded-[2rem] bg-primary/10 overflow-hidden border-4 border-white dark:border-gray-800 shadow-xl mb-6 flex items-center justify-center">
+            <span className="text-3xl font-black text-primary">{getInitials(userName)}</span>
           </div>
-          <h1 className="text-2xl font-black text-text-main dark:text-white mb-1">Juma Amani</h1>
-          <p className="text-sm font-bold text-text-muted mb-6">Student • Arusha, TZ</p>
+          <h1 className="text-2xl font-black text-text-main dark:text-white mb-1">{userName}</h1>
+          <p className="text-sm font-bold text-text-muted mb-2">{userEmail}</p>
+          <p className="text-xs text-text-muted mb-6">Student • EAC Region</p>
           <div className="w-full grid grid-cols-2 gap-3 mb-8">
             <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-2xl">
               <p className="text-2xl font-black text-primary">3</p>
@@ -58,7 +74,7 @@ const Profile: React.FC = () => {
             <span className="material-symbols-outlined text-[150px]">waving_hand</span>
           </div>
           <div className="relative z-10 max-w-xl">
-            <h2 className="text-3xl md:text-5xl font-black mb-4">{t('profile.welcome')}, Juma! 👋</h2>
+            <h2 className="text-3xl md:text-5xl font-black mb-4">{t('profile.welcome')}, {userName.split(' ')[0]}! 👋</h2>
             <p className="text-white/80 text-lg mb-8">You're making great progress. You have 2 lessons to complete today to reach your goal.</p>
             <Link to="/lesson" className="h-12 px-8 bg-white text-primary rounded-full font-black text-sm inline-flex items-center gap-3 hover:scale-105 transition-transform shadow-xl">
               Resume Learning <span className="material-symbols-outlined text-lg">arrow_forward</span>

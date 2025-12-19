@@ -93,6 +93,28 @@ export const translations = {
       filterCat: "Aina Zote",
       viewCourse: "Angalia Kozi"
     },
+    profile: {
+      welcome: "Karibu",
+      dashboard: "Dashibodi",
+      myCourses: "Kozi Zangu",
+      achievements: "Mafanikio",
+      settings: "Mipangilio"
+    },
+    contact: {
+      title: "Wasiliana Nasi",
+      subtitle: "Tuna furaha kusikia kutoka kwako. Tuma ujumbe na tutajibu haraka.",
+      form: {
+        name: "Jina Lako",
+        email: "Barua Pepe",
+        message: "Ujumbe",
+        submit: "Tuma Ujumbe"
+      }
+    },
+    lesson: {
+      contents: "Yaliyomo",
+      tip: "Kidokezo",
+      next: "Somo Lifuatalo"
+    },
     footer: {
       rights: "Haki zote zimehifadhiwa.",
       privacy: "Sera ya Faragha"
@@ -192,6 +214,28 @@ export const translations = {
       filterCat: "All Categories",
       viewCourse: "View Course"
     },
+    profile: {
+      welcome: "Welcome",
+      dashboard: "Dashboard",
+      myCourses: "My Courses",
+      achievements: "Achievements",
+      settings: "Settings"
+    },
+    contact: {
+      title: "Contact Us",
+      subtitle: "We'd love to hear from you. Send us a message and we'll respond promptly.",
+      form: {
+        name: "Your Name",
+        email: "Email Address",
+        message: "Message",
+        submit: "Send Message"
+      }
+    },
+    lesson: {
+      contents: "Contents",
+      tip: "Pro Tip",
+      next: "Next Lesson"
+    },
     footer: {
       rights: "All rights reserved.",
       privacy: "Privacy Policy"
@@ -290,6 +334,28 @@ export const translations = {
       filterLang: "Toutes les langues",
       filterCat: "Toutes les catégories",
       viewCourse: "Voir le cours"
+    },
+    profile: {
+      welcome: "Bienvenue",
+      dashboard: "Tableau de bord",
+      myCourses: "Mes Cours",
+      achievements: "Réalisations",
+      settings: "Paramètres"
+    },
+    contact: {
+      title: "Contactez-nous",
+      subtitle: "Nous aimerions avoir de vos nouvelles. Envoyez-nous un message.",
+      form: {
+        name: "Votre Nom",
+        email: "Adresse Email",
+        message: "Message",
+        submit: "Envoyer"
+      }
+    },
+    lesson: {
+      contents: "Contenu",
+      tip: "Conseil",
+      next: "Leçon Suivante"
     },
     footer: {
       rights: "Tous droits réservés.",

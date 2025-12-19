@@ -1,17 +1,24 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 
 const Login: React.FC = () => {
-  const navigate = useNavigate();
+    const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+    const [error, setError] = useState<string | null>(null);
+    const { login } = useAuth();
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Simulate login
-    localStorage.setItem('isLoggedIn', 'true');
-    navigate('/profile');
-  };
+    const handleLogin = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setError(null);
+        try {
+            await login(email, password);
+            navigate('/profile');
+        } catch (err: any) {
+            setError(err?.message || 'Login failed');
+        }
+    };
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center py-12">
@@ -83,6 +90,7 @@ const Login: React.FC = () => {
                 <button type="submit" className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3.5 rounded-xl shadow-lg shadow-primary/20 transition-all transform hover:-translate-y-0.5">
                     Ingia
                 </button>
+                {error && <div className="text-sm text-red-500 mt-2">{error}</div>}
             </form>
 
             <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800 text-center">

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAppContext } from '../contexts/AppContext';
+import { useAuth } from '../contexts/AuthContext';
 import { Language } from '../translations';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -9,7 +10,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
-  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+  const { user, logout } = useAuth();
+  const isLoggedIn = !!user;
 
   const isActive = (path: string) => {
     return location.pathname === path ? 'text-primary font-bold' : 'text-text-muted dark:text-gray-400 font-medium hover:text-primary transition-colors';
@@ -22,7 +24,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('isLoggedIn');
+    logout();
     setIsMobileMenuOpen(false);
     navigate('/login');
   };
