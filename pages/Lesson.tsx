@@ -1,18 +1,19 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useAppContext } from '../contexts/AppContext';
 
 const Lesson: React.FC = () => {
   const { t } = useAppContext();
+  const { courseId } = useParams<{ courseId: string }>();
 
   return (
     <div>
       <nav className="flex items-center gap-2 text-sm text-text-muted mb-8 overflow-x-auto whitespace-nowrap pb-2">
         <Link to="/courses" className="hover:text-primary transition-colors">{t('nav.courses')}</Link>
         <span className="material-symbols-outlined text-xs">chevron_right</span>
-        <span className="text-text-main dark:text-white font-bold">Introduction to Coding</span>
+        <span className="text-text-main dark:text-white font-bold">Course {courseId}</span>
         <span className="material-symbols-outlined text-xs">chevron_right</span>
-        <span className="text-text-muted">Lesson 3: Variables</span>
+        <span className="text-text-muted">Introduction</span>
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">

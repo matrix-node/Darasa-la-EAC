@@ -30,28 +30,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem('token', tok);
   }
 
-  const login = async (email: string, password: string) => {
-    const res = await fetch(`${API_BASE}/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+  async function handleAuthResponse(res: Response) {
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || 'Login failed');
+      throw new Error(err.error || 'Authentication failed');
     }
     const data = await res.json();
     setUser(data.user);
     setToken(data.token);
     localStorage.setItem('token', data.token);
+  }
+
+  const login = async (email: string, password: string) => {
+    const res = await fetch(`${API_BASE}/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+    await handleAuthResponse(res);
   };
 
   const signup = async (name: string, email: string, password: string) => {
     const res = await fetch(`${API_BASE}/signup`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, password }) });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || 'Signup failed');
-    }
-    const data = await res.json();
-    setUser(data.user);
-    setToken(data.token);
-    localStorage.setItem('token', data.token);
+    await handleAuthResponse(res);
   };
 
   const logout = () => {

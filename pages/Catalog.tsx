@@ -113,7 +113,7 @@ const Catalog: React.FC = () => {
                 <div className="flex items-center gap-2 text-xs font-bold text-text-muted uppercase tracking-tighter">
                   <span className="material-symbols-outlined text-lg">schedule</span> {course.duration}
                 </div>
-                <Link to="/lesson" className="flex items-center justify-center h-11 px-6 rounded-xl bg-primary/10 hover:bg-primary text-primary hover:text-white text-sm font-bold transition-all">
+                <Link to={`/lesson/${course.id}`} className="flex items-center justify-center h-11 px-6 rounded-xl bg-primary/10 hover:bg-primary text-primary hover:text-white text-sm font-bold transition-all">
                   {t('catalog.viewCourse')}
                 </Link>
               </div>

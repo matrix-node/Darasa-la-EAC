@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import AuthLayout from '../components/AuthLayout';
 
 const Signup: React.FC = () => {
     const navigate = useNavigate();
@@ -22,28 +23,12 @@ const Signup: React.FC = () => {
     };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-12">
-      <div className="w-full max-w-4xl grid md:grid-cols-2 bg-surface-light dark:bg-surface-dark rounded-3xl overflow-hidden shadow-2xl border border-[#e5dcdc] dark:border-gray-800">
-        
-        {/* Left Side - Image/Branding */}
-        <div className="hidden md:flex flex-col justify-center items-center p-12 bg-eac-blue relative text-white">
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-            <div className="relative z-10 text-center">
-                <div className="size-16 bg-white rounded-2xl flex items-center justify-center text-eac-blue mb-6 mx-auto shadow-lg transform -rotate-3">
-                    <span className="material-symbols-outlined text-4xl">rocket_launch</span>
-                </div>
-                <h2 className="text-3xl font-black mb-4">Anza Safari Yako</h2>
-                <p className="text-white/80 leading-relaxed">
-                    Ujuzi wa kidijitali ndio ufunguo wa maisha bora. Jiunge nasi leo ufungue milango ya fursa.
-                </p>
-            </div>
-            {/* Circles Decoration */}
-            <div className="absolute -bottom-20 -left-20 w-60 h-60 bg-white/10 rounded-full blur-2xl"></div>
-            <div className="absolute -top-20 -right-20 w-60 h-60 bg-white/10 rounded-full blur-2xl"></div>
-        </div>
-
-        {/* Right Side - Form */}
-        <div className="p-8 md:p-12 flex flex-col justify-center">
+    <AuthLayout
+      title="Anza Safari Yako"
+      subtitle="Ujuzi wa kidijitali ndio ufunguo wa maisha bora. Jiunge nasi leo ufungue milango ya fursa."
+      icon="rocket_launch"
+      colorClass="bg-eac-blue"
+    >
             <div className="text-center md:text-left mb-8">
                 <h3 className="text-2xl font-bold text-text-main dark:text-white mb-2">Tengeneza Akaunti</h3>
                 <p className="text-text-muted dark:text-gray-400 text-sm">Ni bure na inachukua dakika moja tu!</p>
@@ -111,9 +96,7 @@ const Signup: React.FC = () => {
                     Una akaunti tayari? <Link to="/login" className="font-bold text-eac-blue hover:text-blue-700">Ingia Hapa</Link>
                 </p>
             </div>
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   );
 };
 

@@ -1,0 +1,7 @@
+{
+  "general": {
+    "vimMode": true,
+    "previewFeatures": true,
+    "enablePromptCompletion": true
+  }
+}
