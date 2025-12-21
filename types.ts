@@ -20,10 +20,18 @@ export interface Achievement {
   earned: boolean;
 }
 
-export interface Certificate {
-  id: string;
+export interface LessonContent {
   title: string;
-  date: string;
+  content: string;
+  tip: string;
+  roast?: string;
+}
+
+export interface UserProgress {
+  course_id: string;
+  lesson_id: number;
+  completed: boolean;
+  score: number;
 }
 
 export interface User {

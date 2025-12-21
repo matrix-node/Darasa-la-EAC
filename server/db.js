@@ -36,6 +36,20 @@ export async function openDb(filename) {
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `);
+
+  // Initialize progress table
+  db.run(`
+    CREATE TABLE IF NOT EXISTS user_progress (
+      user_id INTEGER,
+      course_id TEXT,
+      lesson_id INTEGER,
+      completed BOOLEAN DEFAULT 0,
+      score INTEGER DEFAULT 0,
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id, course_id, lesson_id),
+      FOREIGN KEY (user_id) REFERENCES users(id)
+    )
+  `);
   
   saveDb();
   return db;

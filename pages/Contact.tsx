@@ -32,7 +32,11 @@ const Contact: React.FC = () => {
               <label className="text-sm font-black uppercase tracking-widest text-text-muted">{t('contact.form.message')}</label>
               <textarea rows={5} className="w-full rounded-2xl border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 p-6 font-bold focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all"></textarea>
             </div>
-            <button className="w-full h-14 bg-primary text-white font-black rounded-2xl shadow-xl shadow-primary/20 hover:bg-primary-dark transition-all transform active:scale-95">
+            <button 
+              type="submit"
+              onClick={() => alert('Message sent successfully! (Demo)')}
+              className="w-full h-14 bg-primary text-white font-black rounded-2xl shadow-xl shadow-primary/20 hover:bg-primary-dark transition-all transform active:scale-95"
+            >
               {t('contact.form.submit')}
             </button>
           </form>

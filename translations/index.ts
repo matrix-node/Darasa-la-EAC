@@ -117,7 +117,14 @@ export const translations = {
     },
     footer: {
       rights: "Haki zote zimehifadhiwa.",
-      privacy: "Sera ya Faragha"
+      privacy: "Sera ya Faragha",
+      terms: "Masharti ya Matumizi",
+      platform: "Jukwaa",
+      community: "Jamii",
+      legal: "Kisheria",
+      newsletter: "Jarida Letu",
+      subscribe: "Jiandikishe",
+      newsletterDesc: "Pata habari za hivi punde kuhusu kozi mpya na matukio ya EAC."
     }
   },
   en: {
@@ -238,7 +245,14 @@ export const translations = {
     },
     footer: {
       rights: "All rights reserved.",
-      privacy: "Privacy Policy"
+      privacy: "Privacy Policy",
+      terms: "Terms of Use",
+      platform: "Platform",
+      community: "Community",
+      legal: "Legal",
+      newsletter: "Newsletter",
+      subscribe: "Subscribe",
+      newsletterDesc: "Get the latest updates on new courses and EAC events."
     }
   },
   fr: {
@@ -359,7 +373,14 @@ export const translations = {
     },
     footer: {
       rights: "Tous droits réservés.",
-      privacy: "Politique de confidentialité"
+      privacy: "Politique de confidentialité",
+      terms: "Conditions d'utilisation",
+      platform: "Plateforme",
+      community: "Communauté",
+      legal: "Juridique",
+      newsletter: "Bulletin d'information",
+      subscribe: "S'abonner",
+      newsletterDesc: "Recevez les dernières mises à jour sur les nouveaux cours."
     }
   }
 };

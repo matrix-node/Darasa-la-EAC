@@ -6,33 +6,63 @@ import { useAppContext } from '../contexts/AppContext';
 const courses: Course[] = [
   {
     id: '1',
-    title: 'Usalama Mtandaoni',
-    description: 'Jifunze jinsi ya kujilinda mtandaoni, kutambua ulaghai, na kutunza taarifa zako za siri.',
+    title: 'Digital Safety for EAC Youth',
+    description: 'Protect yourself online, identify scams, and secure your digital identity within the East African context.',
     category: 'Usalama',
-    duration: 'Wiki 2',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCaYWNfeRwC4Zs6aWn7OHNmxAx_xONwl_G6Ac6Y5B7Rs6xuGf7ca_ABBL7KEN6mQcIMqjGNz-oe-yL163bxmIdj90wqWRpBkVqULrCI96XZxNUS6_sz7lGgp5jz7qsjcaJw7c1h2ExzIx1SA1UzH0AiONJq27hsF_RgE22qtILkd_65c33LEGtnwzOINKnasQ8ZFZWjCiQ3WnZHMqEVkC1sK0hWSNUbukkDILBgTKFr4aoJuYxtKuAASUU4tuzk-hPheMwPV6thwvKy',
+    duration: '2 Weeks',
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800',
     color: 'text-eac-blue',
     icon: 'verified_user'
   },
   {
     id: '2',
-    title: 'Barua Pepe na Kazi',
-    description: 'Jifunze kuandika barua pepe za kikazi, CV bora, na jinsi ya kuomba kazi mtandaoni.',
+    title: 'Professional Communication & CV Writing',
+    description: 'Master the art of writing professional emails, building a modern CV, and applying for jobs in the regional market.',
     category: 'Kazi',
-    duration: 'Wiki 1',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAdBDQqoYhW-MbCo26Ftm7fZ01xFJ2b7ZG1W7YRj37QsTber184tEKgHfLgZaMpFKC3kZZwUTN1hqq7O8_g_majjxVaxyDwn8Nvn40lXNyG6yAiAFD6bMAbVqIipsbIhjJUVutZKDD2sw_fTjQE8yJPGKW0VC0Fqeubzv2qSRyYIMW4n1j-bw46YkqRjsXFKO9X_Ddwiet1pdnvXWhc98HB54zKfhyGPLSLQf2zqtnblbeO91kx6y3tGc3kKBSLCpoAzAXKBB6Y-Qmj',
+    duration: '1 Week',
+    image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80&w=800',
     color: 'text-eac-yellow',
     icon: 'work'
   },
   {
     id: '3',
-    title: 'Utangulizi wa Koding',
-    description: 'Anza safari yako ya kutengeneza tovuti. Jifunze HTML na CSS kwa lugha rahisi.',
+    title: 'Introduction to Web Development',
+    description: 'Start your coding journey. Learn HTML, CSS, and basic JavaScript to build your first website.',
     category: 'Tech',
-    duration: 'Wiki 4',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCl0eOvp92SGLl2JMPyEHfvb2FrFLT_B6uTyhtGGxezKCu61O9nkP3-eTRjAOc4GUCTFMHScoZgscTIJdB-Sfj_Ft2z7_5K6QRtrdsjICwofOnLH426wjjFG9JM8dzdl1-ueVq0IBIAP-u2V2EkeLVU5bwC3a20lLEx9NTWShFNpVfF4ssPREcJhEO0huBmW5uD4FJlohQf0WaPNGJZ2OscHtGUOzXedzF3uf5OnwaHGE2oSrV_dDA9-pkTmZYAUceWAPL1YqDgt3QO',
+    duration: '4 Weeks',
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800',
     color: 'text-eac-green',
     icon: 'code'
+  },
+  {
+    id: '4',
+    title: 'E-commerce for Small Businesses',
+    description: 'Learn how to sell your products online using local payment gateways like M-Pesa, Airtel Money, and MTN.',
+    category: 'Biashara',
+    duration: '3 Weeks',
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=800',
+    color: 'text-primary',
+    icon: 'shopping_cart'
+  },
+  {
+    id: '5',
+    title: 'Agri-Tech: Digital Farming Tools',
+    description: 'Explore how technology can improve crop yields and connect farmers directly to markets in East Africa.',
+    category: 'Kilimo',
+    duration: '2 Weeks',
+    image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&q=80&w=800',
+    color: 'text-eac-green',
+    icon: 'agriculture'
+  },
+  {
+    id: '6',
+    title: 'Data Literacy & Analysis',
+    description: 'Understand the power of data. Learn how to collect, analyze, and visualize data for better decision-making.',
+    category: 'Data',
+    duration: '4 Weeks',
+    image: 'https://images.unsplash.com/photo-1551288049-bbbda536339a?auto=format&fit=crop&q=80&w=800',
+    color: 'text-eac-blue',
+    icon: 'bar_chart'
   }
 ];
 

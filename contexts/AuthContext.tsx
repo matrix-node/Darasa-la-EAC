@@ -22,12 +22,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   async function fetchProfile(tok: string) {
-    const res = await fetch(`${API_BASE}/profile`, { headers: { Authorization: `Bearer ${tok}` } });
-    if (!res.ok) throw new Error('Failed');
-    const data = await res.json();
-    setUser(data.user);
-    setToken(tok);
-    localStorage.setItem('token', tok);
+    try {
+      const res = await fetch(`${API_BASE}/profile`, { headers: { Authorization: `Bearer ${tok}` } });
+      if (!res.ok) throw new Error('Failed to fetch profile');
+      const data = await res.json();
+      setUser(data.user);
+      setToken(tok);
+      localStorage.setItem('token', tok);
+    } catch (err) {
+      console.error('Profile fetch failed:', err);
+      logout();
+    }
   }
 
   async function handleAuthResponse(res: Response) {
@@ -42,13 +47,35 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }
 
   const login = async (email: string, password: string) => {
-    const res = await fetch(`${API_BASE}/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
-    await handleAuthResponse(res);
+    try {
+      const res = await fetch(`${API_BASE}/login`, { 
+        method: 'POST', 
+        headers: { 'Content-Type': 'application/json' }, 
+        body: JSON.stringify({ email, password }) 
+      });
+      await handleAuthResponse(res);
+    } catch (err: any) {
+      if (err.name === 'TypeError' && err.message === 'Failed to fetch') {
+        throw new Error('Connection to server failed. Please ensure the backend is running.');
+      }
+      throw err;
+    }
   };
 
   const signup = async (name: string, email: string, password: string) => {
-    const res = await fetch(`${API_BASE}/signup`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, password }) });
-    await handleAuthResponse(res);
+    try {
+      const res = await fetch(`${API_BASE}/signup`, { 
+        method: 'POST', 
+        headers: { 'Content-Type': 'application/json' }, 
+        body: JSON.stringify({ name, email, password }) 
+      });
+      await handleAuthResponse(res);
+    } catch (err: any) {
+      if (err.name === 'TypeError' && err.message === 'Failed to fetch') {
+        throw new Error('Connection to server failed. Please ensure the backend is running.');
+      }
+      throw err;
+    }
   };
 
   const logout = () => {

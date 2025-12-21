@@ -44,7 +44,7 @@ const Home: React.FC = () => {
           <div className="w-full md:w-1/2">
             <div className="w-full aspect-[4/3] rounded-2xl bg-gray-200 dark:bg-gray-800 overflow-hidden shadow-2xl relative group">
               <div className="absolute inset-0 bg-gradient-to-tr from-eac-blue/20 to-transparent z-10 mix-blend-multiply"></div>
-              <div className="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBHTu1wEzR0iQxFv4p11E5cLLJ8T5a5oa_0wxvyUXYlVU5QTXVJ40Uqb_sACGn_rw9oHnV8ai3bE3DAPyLa8iV89q-08LzWhoSiZ5nJ4ZUD_XdkHjX6cyKWq6N1P9hp-zCTCxQhKudgki8VwtGNZ3x0ZFH0b_SbGg8TIguh4ltBYh7iOfIbXdTs3Ci8ae70wLwF5QeTCpHQETmeAoSRaMcU3EQapI7fmd9RyeFWGxTSDgjGTRyKQ593pR9kxydOZ32nc0dTs_LGVImI')" }}>
+              <div className="w-full h-full bg-center bg-cover transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=1200')" }}>
               </div>
             </div>
           </div>

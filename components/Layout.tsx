@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAppContext } from '../contexts/AppContext';
 import { useAuth } from '../contexts/AuthContext';
 import { Language } from '../translations';
+import { Facebook, Twitter, Linkedin, Instagram, Youtube, Send } from 'lucide-react';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { t, language, setLanguage, theme, setTheme } = useAppContext();
@@ -168,48 +169,92 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         {children}
       </main>
 
-      <footer className="w-full bg-white dark:bg-surface-dark border-t border-gray-100 dark:border-gray-800 py-16 px-4 md:px-10 mt-auto">
-        <div className="max-w-[1440px] mx-auto flex flex-col gap-12">
-          <div className="flex flex-col md:flex-row justify-between items-start gap-12">
-            <div className="max-w-xs">
-              <Link to="/" className="flex items-center gap-3 text-text-main dark:text-white mb-6">
-                <span className="material-symbols-outlined text-primary text-3xl">school</span>
-                <h2 className="text-xl font-black">DARASA LA EAC</h2>
+      <footer className="w-full bg-white dark:bg-surface-dark border-t border-gray-100 dark:border-gray-800 pt-20 pb-10 px-4 md:px-10 mt-auto">
+        <div className="max-w-[1440px] mx-auto flex flex-col gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+            <div className="lg:col-span-4 flex flex-col gap-6">
+              <Link to="/" className="flex items-center gap-3 text-text-main dark:text-white">
+                <div className="size-10 flex items-center justify-center text-primary">
+                  <span className="material-symbols-outlined text-3xl">school</span>
+                </div>
+                <div>
+                  <h2 className="text-xl font-black leading-none tracking-tighter">DARASA LA EAC</h2>
+                  <p className="text-[10px] font-bold text-text-muted uppercase tracking-[0.2em]">East African Community</p>
+                </div>
               </Link>
-              <p className="text-sm text-text-muted dark:text-gray-400 leading-relaxed">
-                Empowering the youth of East Africa through localized digital education and community-driven learning.
+              <p className="text-sm text-text-muted dark:text-gray-400 leading-relaxed max-w-sm">
+                Empowering the youth of East Africa through localized digital education, building the digital bridge for a connected and prosperous region.
               </p>
+              <div className="flex gap-3">
+                {[
+                  { icon: Facebook, href: '#' },
+                  { icon: Twitter, href: '#' },
+                  { icon: Linkedin, href: '#' },
+                  { icon: Instagram, href: '#' },
+                  { icon: Youtube, href: '#' }
+                ].map((s, i) => (
+                  <a key={i} href={s.href} className="size-10 rounded-xl bg-gray-50 dark:bg-gray-800/50 flex items-center justify-center text-text-muted hover:bg-primary hover:text-white transition-all transform hover:-translate-y-1">
+                    <s.icon size={18} />
+                  </a>
+                ))}
+              </div>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-12">
-              <div className="flex flex-col gap-4">
-                <h4 className="font-black text-sm uppercase tracking-widest text-primary">Platform</h4>
-                <Link to="/courses" className="text-sm text-text-muted hover:text-primary transition-colors">{t('nav.courses')}</Link>
-                <Link to="/about" className="text-sm text-text-muted hover:text-primary transition-colors">{t('nav.about')}</Link>
-                <Link to="/contact" className="text-sm text-text-muted hover:text-primary transition-colors">{t('nav.contact')}</Link>
+            
+            <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-8">
+              <div className="flex flex-col gap-5">
+                <h4 className="font-black text-sm uppercase tracking-widest text-primary">{t('footer.platform')}</h4>
+                <div className="flex flex-col gap-3">
+                  <Link to="/courses" className="text-sm text-text-muted hover:text-primary transition-colors">{t('nav.courses')}</Link>
+                  <Link to="/about" className="text-sm text-text-muted hover:text-primary transition-colors">{t('nav.about')}</Link>
+                  <Link to="/contact" className="text-sm text-text-muted hover:text-primary transition-colors">{t('nav.contact')}</Link>
+                  <Link to="/signup" className="text-sm text-text-muted hover:text-primary transition-colors">{t('nav.signup')}</Link>
+                </div>
               </div>
-              <div className="flex flex-col gap-4">
-                <h4 className="font-black text-sm uppercase tracking-widest text-primary">Community</h4>
-                <Link to="#" className="text-sm text-text-muted hover:text-primary transition-colors">Discord Hub</Link>
-                <Link to="#" className="text-sm text-text-muted hover:text-primary transition-colors">Mentorship</Link>
-                <Link to="#" className="text-sm text-text-muted hover:text-primary transition-colors">Events</Link>
+              <div className="flex flex-col gap-5">
+                <h4 className="font-black text-sm uppercase tracking-widest text-primary">{t('footer.community')}</h4>
+                <div className="flex flex-col gap-3">
+                  <a href="#" className="text-sm text-text-muted hover:text-primary transition-colors">Discord Hub</a>
+                  <a href="#" className="text-sm text-text-muted hover:text-primary transition-colors">Mentorship</a>
+                  <a href="#" className="text-sm text-text-muted hover:text-primary transition-colors">Success Stories</a>
+                  <a href="#" className="text-sm text-text-muted hover:text-primary transition-colors">Regional Events</a>
+                </div>
               </div>
-              <div className="flex flex-col gap-4">
-                <h4 className="font-black text-sm uppercase tracking-widest text-primary">Legal</h4>
-                <Link to="#" className="text-sm text-text-muted hover:text-primary transition-colors">{t('footer.privacy')}</Link>
-                <Link to="#" className="text-sm text-text-muted hover:text-primary transition-colors">Terms of Use</Link>
+              <div className="flex flex-col gap-5">
+                <h4 className="font-black text-sm uppercase tracking-widest text-primary">{t('footer.legal')}</h4>
+                <div className="flex flex-col gap-3">
+                  <Link to="#" className="text-sm text-text-muted hover:text-primary transition-colors">{t('footer.privacy')}</Link>
+                  <Link to="#" className="text-sm text-text-muted hover:text-primary transition-colors">{t('footer.terms')}</Link>
+                  <Link to="#" className="text-sm text-text-muted hover:text-primary transition-colors">Cookie Policy</Link>
+                </div>
               </div>
+            </div>
+
+            <div className="lg:col-span-3 flex flex-col gap-6">
+              <h4 className="font-black text-sm uppercase tracking-widest text-primary">{t('footer.newsletter')}</h4>
+              <p className="text-sm text-text-muted dark:text-gray-400">
+                {t('footer.newsletterDesc')}
+              </p>
+              <form className="relative group" onSubmit={e => e.preventDefault()}>
+                <input 
+                  type="email" 
+                  placeholder="Email" 
+                  className="w-full h-12 pl-4 pr-12 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-transparent focus:border-primary focus:bg-white dark:focus:bg-surface-dark outline-none transition-all text-sm font-bold"
+                />
+                <button className="absolute right-1 top-1 bottom-1 px-3 rounded-lg bg-primary text-white flex items-center justify-center hover:bg-primary-dark transition-colors">
+                  <Send size={16} />
+                </button>
+              </form>
             </div>
           </div>
-          <div className="pt-12 border-t border-gray-50 dark:border-gray-800 flex flex-col sm:flex-row justify-between items-center gap-6">
-            <div className="text-sm text-text-muted">
+
+          <div className="pt-8 border-t border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div className="text-xs font-bold text-text-muted uppercase tracking-wider">
               © 2024 DARASA LA EAC. {t('footer.rights')}
             </div>
-            <div className="flex gap-4">
-               {['facebook', 'twitter', 'linkedin', 'instagram'].map(s => (
-                 <a key={s} href="#" className="size-10 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-text-muted hover:bg-primary hover:text-white transition-all">
-                    <span className="material-symbols-outlined text-xl">share</span>
-                 </a>
-               ))}
+            <div className="flex items-center gap-6">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Flag_of_the_East_African_Community.svg/320px-Flag_of_the_East_African_Community.svg.png" alt="EAC Flag" className="h-6 rounded shadow-sm opacity-80" />
+              <div className="h-4 w-px bg-gray-200 dark:bg-gray-800 hidden sm:block"></div>
+              <p className="text-[10px] font-black text-text-muted uppercase tracking-[0.2em]">One People, One Destiny</p>
             </div>
           </div>
         </div>
